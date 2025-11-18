@@ -1,0 +1,50 @@
+name: carebox_app
+description: "A new Flutter project."
+publish_to: "none"
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.10.0 <4.0.0"
+
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Firebase
+  firebase_core: ^4.2.1
+  firebase_auth: ^6.1.2
+  cloud_firestore: ^6.1.0
+  firebase_messaging: ^16.0.4
+  firebase_analytics: ^12.0.4
+
+  # Notifications (correct version for your Flutter SDK)
+  flutter_local_notifications: 19.5.0
+  timezone: ^0.10.1
+
+  # Bluetooth
+
+  # Local storage
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  path_provider: ^2.1.5
+
+  # UI icons
+  cupertino_icons: ^1.0.8
+
+  connectivity_plus: ^7.0.0
+  device_info_plus: ^12.2.0
+  permission_handler: ^12.0.1
+  flutter_launcher_icons: ^0.14.4
+  shared_preferences: ^2.5.3
+  flutter_blue_plus: ^1.31.15
+
+
+flutter:
+  uses-material-design: true
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "asset/icon/CareBox.png"

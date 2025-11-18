@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "398238886315",
+    "project_id": "careboxfinal",
+    "storage_bucket": "careboxfinal.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:398238886315:android:aa41966ed5de0538bb4aee",
+        "android_client_info": {
+          "package_name": "com.example.carebox_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD32MpxUTGLDBboo4BLsNLI-3NDavDotwo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

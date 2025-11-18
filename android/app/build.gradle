@@ -1,0 +1,76 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'dev.flutter.flutter-gradle-plugin'
+    id 'com.google.gms.google-services' // ← use plugins DSL, not apply at bottom
+}
+
+android {
+    namespace 'com.example.carebox_app'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.example.carebox_app"
+        minSdkVersion flutter.minSdkVersion
+        targetSdkVersion 36
+        versionCode 1
+        versionName "1.0"
+        multiDexEnabled true
+    }
+
+    // ✅ Build with Java 17
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        coreLibraryDesugaringEnabled true
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    signingConfigs {
+        release {
+            // (Tip: don't commit secrets to git)
+            storeFile file("C:/Users/agapa/release.keystore")
+            storePassword "carebox1234"
+            keyAlias "carebox_key"
+            keyPassword "carebox1234"
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+            shrinkResources false
+            // proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    // ❌ Remove this – it can mask real ABI issues
+    // packagingOptions {
+    //     pickFirst '**/libflutter.so'
+    // }
+}
+
+flutter {
+    source '../..'
+}
+
+dependencies {
+    implementation platform('com.google.firebase:firebase-bom:33.3.0')
+    implementation 'com.google.firebase:firebase-analytics'
+    implementation 'com.google.firebase:firebase-messaging'
+
+    implementation 'androidx.multidex:multidex:2.0.1'
+
+    // Desugaring (required because coreLibraryDesugaringEnabled = true)
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
+}
+
+// ❌ Remove this; we already applied the plugin in the plugins block
+// apply plugin: 'com.google.gms.google-services'
